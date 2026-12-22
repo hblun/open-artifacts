@@ -1,0 +1,32 @@
+name: SharePoint runtime spike
+on:
+  push:
+    branches: [feature/sharepoint-runtime]
+    paths: ['experiments/sharepoint/**', '.github/workflows/sharepoint-spike.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: experiments/sharepoint
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: python -m unittest -v test_export.py
+      - run: node --test runtime.test.mjs
+      - run: python -m pip install playwright==1.62.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Test against real D3 in the simulated viewer
+        run: |
+          curl --fail --location --silent --show-error https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js -o "$RUNNER_TEMP/d3.min.js"
+          echo "f2094bbf6141b359722c4fe454eb6c4b0f0e42cc10cc7af921fc158fceb86539  $RUNNER_TEMP/d3.min.js" | sha256sum -c -
+          python browser_test.py --d3 "$RUNNER_TEMP/d3.min.js"
