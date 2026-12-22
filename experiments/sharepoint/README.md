@@ -68,3 +68,7 @@ The browser harness simulates the documented sandbox with a D3 injection and hos
 3. Expand the compatibility profile for native table/chart widgets and explicitly mapped Project XML, then other artifact types incrementally. Keep authoring features separate from the exported viewer; do not attempt to recreate the daemon in an iframe.
 
 Public reference: [Microsoft SharePoint HTML authoring contract](https://res.public.onecdn.static.microsoft/files/odsp-web-prod_2026-10-30.006/sharepointhtml/llms.txt). No organisation-specific files or information are included.
+
+## Restricted-agent authoring (second path)
+
+The [offline JSON authoring kit](authoring/README.md) now adds a no-execution workflow for Copilot: return configuration, import it into a prebuilt local HTML builder, then export standalone snapshots or a separate SharePoint LiveData file. This is a declarative subset, not arbitrary trusted-script compilation and not a replacement for the normal Open Artifacts editor.

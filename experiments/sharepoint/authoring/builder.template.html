@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Artifacts · Offline authoring</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 "Segoe UI",Arial,sans-serif;color:#242424;background:#f4f4f4}header{background:white;padding:24px max(20px,calc((100% - 1400px)/2));border-bottom:1px solid #dedede}h1{margin:0;font-size:26px;letter-spacing:-.03em}p{margin:6px 0 12px}main{max-width:1440px;margin:auto;padding:20px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px}.panel{background:white;border:1px solid #ddd;border-radius:8px;padding:18px;min-width:0}h2{font-size:17px;margin:0 0 12px}label{font-weight:600}select,button,input{font:inherit}select,button{background:white;color:inherit;border:1px solid #888;padding:8px 12px;border-radius:4px}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}.primary{background:#0067b8;color:white;border-color:#0067b8}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}.hint{color:#555}.notice{padding:10px;background:#f3f3f3;border-radius:4px;margin:12px 0;overflow-wrap:anywhere}.error{background:#fff0f0;color:#9b2020}.success{background:#eff6ff;color:#124578}textarea{width:100%;height:420px;resize:vertical;font:13px/1.4 ui-monospace,Consolas,monospace;border:1px solid #999;border-radius:4px;padding:10px;tab-size:2}iframe{width:100%;height:680px;border:1px solid #ddd;border-radius:4px;background:#f5f5f5}button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #0078d4;outline-offset:2px}#consent-row{display:block}#consent-row[hidden]{display:none}.sr{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}@media(max-width:800px){.layout{grid-template-columns:1fr}iframe{height:550px}main{padding:10px}}
+</style></head>
+<body><header><h1>Open Artifacts · Offline authoring</h1><p class="hint">Bring a configuration from your agent. Preview and export without installing anything.</p></header>
+<main><div class="layout"><section class="panel"><h2>1. Configure</h2><label for="target">Export target</label> <select id="target"><option value="standalone">Standalone HTML</option><option value="sharepoint">SharePoint LiveData</option></select>
+<p class="hint" id="target-help"></p><div class="actions"><button id="example">Load example</button><label for="file">Import JSON</label><input id="file" type="file" accept=".json,application/json"></div>
+<label for="configuration">Artefact configuration</label><textarea id="configuration" spellcheck="false"></textarea>
+<div class="actions"><button class="primary" id="validate">Validate and preview</button></div>
+<p class="notice" role="status" id="notice"></p>
+<label id="consent-row"><input type="checkbox" id="consent"> I understand all snapshot rows will be embedded and visible to anyone with the file.</label>
+<div class="actions"><button id="download" class="primary" disabled>Export HTML</button></div>
+<p class="hint">No upload, network calls, credentials or source writes. Live source IDs must be resolved by authorised SharePoint tools.</p></section>
+<section class="panel"><h2>2. Preview</h2><iframe id="preview" title="Read-only artefact preview" sandbox="allow-scripts"></iframe><p class="hint">SharePoint mode previews the layout and connection state, not live rows. Validate those after uploading the HTML to a document library.</p></section></div></main>
+<script type="application/json" id="examples">/* EXAMPLES */</script>
+<script>/* CORE */</script><script>/* BUILDER */</script></body></html>
