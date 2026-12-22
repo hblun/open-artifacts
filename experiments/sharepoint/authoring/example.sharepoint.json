@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "title": "Community garden delivery",
+  "description": "Synthetic demonstration of the same component configuration in both targets.",
+  "sources": [
+    {
+      "id": "tasks",
+      "title": "Example task register",
+      "kind": "sharepoint",
+      "binding": {
+        "spItemUrl": "https://example.sharepoint.com/_api/v2.0/drives/EXAMPLE_DRIVE/items/EXAMPLE_ITEM",
+        "fileName": "garden.xlsx",
+        "sheet": "Tasks"
+      }
+    }
+  ],
+  "components": [
+    {
+      "type": "count",
+      "title": "Tasks",
+      "source": "tasks",
+      "fields": {}
+    },
+    {
+      "type": "sum",
+      "title": "Budget (\u00a3)",
+      "source": "tasks",
+      "fields": {
+        "value": "Budget"
+      }
+    },
+    {
+      "type": "bar",
+      "title": "Status breakdown",
+      "source": "tasks",
+      "width": 2,
+      "fields": {
+        "category": "Status"
+      }
+    },
+    {
+      "type": "timeline",
+      "title": "Delivery timeline",
+      "source": "tasks",
+      "width": 2,
+      "fields": {
+        "label": "Task",
+        "start": "Start",
+        "end": "Finish"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Task register",
+      "source": "tasks",
+      "width": 2,
+      "fields": {
+        "columns": [
+          "Task",
+          "Team",
+          "Status",
+          "Start",
+          "Finish",
+          "Budget"
+        ]
+      }
+    }
+  ]
+}
